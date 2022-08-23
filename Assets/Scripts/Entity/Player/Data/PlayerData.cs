@@ -23,7 +23,6 @@ namespace poxynam.Player
         public float minJumpHeight = 0.5f;
         public float timeToJumpApex = 0.3f;
 
-        public float hangTime;
         public bool canJump;
 
         [Header("Unlocks")]

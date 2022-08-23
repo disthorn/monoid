@@ -1,4 +1,5 @@
 using UnityEngine;
+using poxynam.Input;
 
 namespace poxynam.Player
 {
@@ -10,11 +11,14 @@ namespace poxynam.Player
         [SerializeField]
         private PlayerData _data;
 
+        private PlayerInputHandler _input;
+
         public override void Awake()
         {
             base.Awake();
 
             Physics = GetComponent<PlayerPhysics>();
+            _input = GetComponent<PlayerInputHandler>();
         }
 
         private void Start()
@@ -52,7 +56,7 @@ namespace poxynam.Player
 
                     float slopeAngle = Vector2.Angle(hit.normal, Vector2.up);
 
-                    if (i == 0)
+                    if (i == 0 && slopeAngle < 55)
                     {
                         if (coll.descendingSlope)
                         {
@@ -121,16 +125,19 @@ namespace poxynam.Player
                     //         continue;
                     //     if (coll.fallingThroughPlatform)
                     //         continue;
-                    //     if (_player.Input.InputY == -1)
-                    //         _data.disableJump = true;
+                    //     if (_input.InputY == -1)
+                    //         _data.canJump = false;
                     //     else
-                    //         _data.disableJump = false;
+                    //         _data.canJump = true;
 
-                    //     if (_player.Input.InputY == -1 && _player.Input.JumpInput || _player.Input.InputY == -1 && !_player.Input.JumpInputStop)
+                    //     if (
+                    //         _input.InputY == -1 && _input.JumpInput
+                    //         || _input.InputY == -1 && !_input.JumpInputStop
+                    //     )
                     //     {
                     //         velocity.x = 0;
                     //         coll.fallingThroughPlatform = true;
-                    //         _data.disableJump = true;
+                    //         _data.canJump = false;
                     //         Invoke("ResetFallingThroughPlatform", .05f);
                     //         continue;
                     //     }
@@ -138,9 +145,8 @@ namespace poxynam.Player
                     // else
                     // {
                     //     coll.standingOnFallThroughPlatform = false;
-                    //     _data.disableJump = false;
+                    //     _data.canJump = true;
                     // }
-
 
                     velocity.y = (hit.distance - _skinWidth) * dirY;
                     rayLength = hit.distance;
@@ -254,6 +260,11 @@ namespace poxynam.Player
                     }
                 }
             }
+        }
+
+        void ResetFallingThroughPlatform()
+        {
+            coll.fallingThroughPlatform = false;
         }
 
         [System.Serializable]

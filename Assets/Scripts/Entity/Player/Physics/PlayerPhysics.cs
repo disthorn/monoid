@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using poxynam.Input;
 
 namespace poxynam.Player
 {
@@ -7,9 +8,12 @@ namespace poxynam.Player
     {
         public Vector2 velocity;
 
+        public bool useGravity = true;
+
         private PlayerCollision _coll;
 
-        // private PlayerInputHandler _input;
+        private PlayerInputHandler _input;
+
         [SerializeField]
         private PlayerData _data;
 
@@ -18,8 +22,8 @@ namespace poxynam.Player
             if (_coll == null)
                 _coll = GetComponent<PlayerCollision>();
 
-            // if (_input == null)
-            //     _input = GetComponent<PlayerInputHandler>();
+            if (_input == null)
+                _input = GetComponent<PlayerInputHandler>();
         }
 
         private void Start()
@@ -63,7 +67,10 @@ namespace poxynam.Player
 
         private void Gravity()
         {
-            velocity.y -= _data.gravity * Time.fixedDeltaTime;
+            if (useGravity)
+            {
+                velocity.y -= _data.gravity * Time.fixedDeltaTime;
+            }
 
             if (velocity.y < -40)
                 velocity.y = -40;

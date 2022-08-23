@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: PlayerData
   m_EditorClassIdentifier: 
   canMove: 1
-  moveSpeed: 0
-  acceleration: 0
-  airAcceleration: 0
+  moveSpeed: 7
+  acceleration: 0.05
+  airAcceleration: 0.1
   velocitySmoothing: 0
   gravity: 66.666664
   maxJumpVelocity: 20
@@ -23,8 +23,7 @@ MonoBehaviour:
   maxJumpHeight: 3
   minJumpHeight: 0.5
   timeToJumpApex: 0.3
-  hangTime: 0
-  canJump: 0
-  canLongJump: 0
-  canDash: 0
-  canDoubleJump: 0
+  canJump: 1
+  canLongJump: 1
+  canDash: 1
+  canDoubleJump: 1
