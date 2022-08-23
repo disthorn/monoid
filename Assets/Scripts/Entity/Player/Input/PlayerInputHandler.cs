@@ -93,6 +93,8 @@ namespace poxynam.Input
 
         public void DisableJumpInput() => JumpInput = false;
 
+        public void DisableJumpInputStop() => JumpInputStop = false;
+
         public void DisableDashInput() => DashInput = false;
 
         public void DisableLongJumpInput() => LongJumpInput = false;
