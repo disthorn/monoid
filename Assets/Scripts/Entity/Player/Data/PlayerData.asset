@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: PlayerData
   m_EditorClassIdentifier: 
   canMove: 1
-  moveSpeed: 7
+  moveSpeed: 6.5
   acceleration: 0.05
   airAcceleration: 0.1
-  velocitySmoothing: 0
+  velocitySmoothing: 0.00000012643021
   gravity: 66.666664
   maxJumpVelocity: 20
   minJumpVelocity: 8.164966

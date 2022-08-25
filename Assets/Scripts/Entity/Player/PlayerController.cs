@@ -8,9 +8,12 @@ namespace poxynam.Player
     {
         [SerializeField]
         private PlayerData _data;
-        private PlayerInputHandler _input;
         private PlayerPhysics _physics;
         private PlayerCollision _coll;
+        private SpriteRenderer _sprite;
+        private Animator _anim;
+
+        public PlayerInputHandler Input;
 
         [SerializeField]
         private bool _canMove = true;
@@ -29,17 +32,36 @@ namespace poxynam.Player
 
         private float _hangTimeCounter;
 
+        private string _currentState;
+        private const string PLAYER_IDLE = "PlayerIdle";
+        private const string PLAYER_RUN = "PlayerRun";
+        private const string PLAYER_JUMP = "PlayerJump";
+        private const string PLAYER_FALL = "PlayerFall";
+        private const string PLAYER_LONGJUMP = "PlayerLongjump";
+
+        private bool _doubleJumpDisable;
+        private bool _longJumpDisable;
+        private bool _dashDisable;
+
+        private bool _animationFinished;
+
         private void Awake()
         {
-            _input = GetComponent<PlayerInputHandler>();
+            Input = GetComponent<PlayerInputHandler>();
 
             _physics = GetComponent<PlayerPhysics>();
 
             _coll = GetComponent<PlayerCollision>();
+
+            _sprite = GetComponent<SpriteRenderer>();
+
+            _anim = GetComponent<Animator>();
         }
 
         private void Update()
         {
+            Animate();
+
             Jump();
             DoubleJump();
             LongJump();
@@ -86,6 +108,15 @@ namespace poxynam.Player
             {
                 _canMove = true;
             }
+
+            if (_coll.coll.faceDir == 1)
+            {
+                _sprite.flipX = false;
+            }
+            else
+            {
+                _sprite.flipX = true;
+            }
         }
 
         private void FixedUpdate()
@@ -99,20 +130,20 @@ namespace poxynam.Player
             if (!_data.canJump)
                 return;
 
-            if (_input.JumpInput && _hangTimeCounter > 0)
+            if (Input.JumpInput && _hangTimeCounter > 0)
             {
-                _input.DisableJumpInput();
+                Input.DisableJumpInput();
                 _physics.useGravity = true;
                 _physics.velocity.y = _data.maxJumpVelocity;
                 _hangTimeCounter = 0;
             }
 
-            if (_input.JumpInputStop)
+            if (Input.JumpInputStop)
             {
                 if (_isDoubleJumping)
                     return;
 
-                _input.DisableJumpInputStop();
+                Input.DisableJumpInputStop();
 
                 if (_physics.velocity.y > _data.minJumpVelocity)
                 {
@@ -123,38 +154,50 @@ namespace poxynam.Player
 
         private void DoubleJump()
         {
-            if (!_data.canDoubleJump)
+            if (!_data.canDoubleJump || _doubleJumpDisable)
                 return;
 
-            if (_input.JumpInput && _hangTimeCounter <= 0 && _canDoubleJump)
+            if (Input.JumpInput && _hangTimeCounter <= 0 && _canDoubleJump)
             {
                 _isDoubleJumping = true;
-                _input.DisableJumpInput();
+                Input.DisableJumpInput();
                 _canDoubleJump = false;
                 _physics.useGravity = true;
                 _physics.velocity.y = 0f;
                 _physics.velocity.y = _data.maxJumpVelocity;
-                Invoke("StopDoubleJumping", 0.3f);
+                _dashDisable = true;
+                _longJumpDisable = true;
+
+                StartCoroutine(StopDoubleJumping());
             }
         }
 
-        private void StopDoubleJumping()
+        private IEnumerator StopDoubleJumping()
         {
+            yield return new WaitForSeconds(0.1f);
+
+            _dashDisable = false;
+            _longJumpDisable = false;
+
+            yield return new WaitForSeconds(0.2f);
             _isDoubleJumping = false;
         }
 
         private void Dash()
         {
-            if (!_data.canDash)
+            if (_dashDisable)
+                return;
+
+            if (!_data.canDash || _coll.coll.below)
             {
-                _input.DisableDashInput();
+                Input.DisableDashInput();
                 _canDash = false;
                 return;
             }
 
-            if (_input.DashInput && _canDash)
+            if (Input.DashInput && _canDash && !_coll.coll.below)
             {
-                _input.DisableDashInput();
+                Input.DisableDashInput();
                 // _canMove = false;
                 _canDash = false;
                 _dashCooldown = true;
@@ -166,14 +209,17 @@ namespace poxynam.Player
         {
             int dir;
 
-            if (_input.InputX != 0)
+            if (Input.InputX != 0)
             {
-                dir = _input.InputX;
+                dir = Input.InputX;
             }
             else
             {
                 dir = _coll.coll.faceDir;
             }
+
+            _doubleJumpDisable = true;
+            _longJumpDisable = true;
 
             _physics.useGravity = false;
 
@@ -182,26 +228,33 @@ namespace poxynam.Player
                 _physics.velocity = new Vector2((20f * dir), -20f * 0.4f);
             }
 
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(0.1f);
+
+            _doubleJumpDisable = false;
+            _longJumpDisable = false;
+
+            yield return new WaitForSeconds(0.1f);
 
             _physics.useGravity = true;
 
             _dashCooldown = false;
-            // _canMove = true;
         }
 
         private void LongJump()
         {
+            if (_longJumpDisable)
+                return;
+
             if (!_data.canLongJump)
             {
-                _input.DisableLongJumpInput();
+                Input.DisableLongJumpInput();
                 _canLongJump = false;
                 return;
             }
 
-            if (_input.LongJumpInput && _canLongJump)
+            if (Input.LongJumpInput && _canLongJump)
             {
-                _input.DisableLongJumpInput();
+                Input.DisableLongJumpInput();
                 _physics.useGravity = true;
                 _canMove = false;
                 _canLongJump = false;
@@ -215,9 +268,9 @@ namespace poxynam.Player
         {
             int dir;
 
-            if (_input.InputX != 0)
+            if (Input.InputX != 0)
             {
-                dir = _input.InputX;
+                dir = Input.InputX;
             }
             else
             {
@@ -229,8 +282,14 @@ namespace poxynam.Player
                 _physics.velocity = new Vector2((20f * dir) * 0.75f, 20f * 0.8f);
             }
 
+            _doubleJumpDisable = true;
+            _dashDisable = true;
+
             yield return new WaitForSeconds(0.1f);
             _isLongJumping = false;
+
+            _doubleJumpDisable = false;
+            _dashDisable = false;
 
             yield return new WaitForSeconds(0.2f);
 
@@ -251,13 +310,45 @@ namespace poxynam.Player
             if (!_canMove)
                 return;
 
-            float targetVelocityX = _input.InputX * _data.moveSpeed;
+            float targetVelocityX = Input.InputX * _data.moveSpeed;
             _physics.velocity.x = Mathf.SmoothDamp(
                 _physics.velocity.x,
                 targetVelocityX,
                 ref _data.velocitySmoothing,
                 (_coll.coll.below) ? _data.acceleration : _data.airAcceleration
             );
+        }
+
+        private void Animate()
+        {
+            if (_coll.coll.below)
+            {
+                if (Input.InputX == 0 || _physics.velocity.x == 0)
+                {
+                    ChangeAnimationState(PLAYER_IDLE);
+                }
+
+                if (Input.InputX != 0 && _physics.velocity.x != 0)
+                {
+                    ChangeAnimationState(PLAYER_RUN);
+                }
+            }
+            else
+            {
+                if (_physics.velocity.y > 0)
+                    ChangeAnimationState(PLAYER_JUMP);
+
+                if (_physics.velocity.y <= 0)
+                    ChangeAnimationState(PLAYER_FALL);
+            }
+        }
+
+        private void ChangeAnimationState(string newState)
+        {
+            if (_currentState == newState)
+                return;
+
+            _anim.Play(newState);
         }
     }
 }
