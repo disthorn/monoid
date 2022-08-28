@@ -11,6 +11,7 @@ namespace poxynam.Player
         public bool useGravity = true;
 
         private PlayerCollision _coll;
+        private PlayerController _controller;
 
         private PlayerInputHandler _input;
 
@@ -24,6 +25,9 @@ namespace poxynam.Player
 
             if (_input == null)
                 _input = GetComponent<PlayerInputHandler>();
+
+            if (_controller == null)
+                _controller = GetComponent<PlayerController>();
         }
 
         private void Start()
@@ -39,6 +43,9 @@ namespace poxynam.Player
 
         private void FixedUpdate()
         {
+            if (_controller.isDying)
+                return;
+
             Gravity();
             Move(velocity * Time.fixedDeltaTime);
             StopGravityAccumulation();

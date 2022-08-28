@@ -15,6 +15,6 @@ ScriptedImporter:
   missingLayers: []
   missingTags: []
   importerVersion: 1
-  pixelsPerUnit: 100
+  pixelsPerUnit: 16
   edgesPerEllipse: 32
   numberOfObjectsImported: 2

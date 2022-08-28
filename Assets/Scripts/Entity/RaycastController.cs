@@ -30,11 +30,6 @@ namespace poxynam
             CalculateRaySpacing();
         }
 
-        public virtual void Update()
-        {
-            CalculateRaySpacing();
-        }
-
         public void UpdateRaycastOrigins()
         {
             Bounds bounds = _bc.bounds;

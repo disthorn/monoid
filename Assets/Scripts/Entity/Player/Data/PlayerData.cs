@@ -29,5 +29,7 @@ namespace poxynam.Player
         public bool canLongJump;
         public bool canDash;
         public bool canDoubleJump;
+
+        public int orbsCollected = 0;
     }
 }

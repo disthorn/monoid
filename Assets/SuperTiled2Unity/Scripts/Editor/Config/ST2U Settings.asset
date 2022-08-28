@@ -54,4 +54,6 @@ MonoBehaviour:
   - {r: 0, g: 1, b: 1, a: 1}
   - {r: 0.7372549, g: 0.56078434, b: 0.56078434, a: 1}
   m_CustomObjectTypes: []
-  m_PrefabReplacements: []
+  m_PrefabReplacements:
+  - m_TypeName: Spike
+    m_Prefab: {fileID: 4107954514956628727, guid: 4c2f1d60c46c8ff4d8b765943d9a952b, type: 3}

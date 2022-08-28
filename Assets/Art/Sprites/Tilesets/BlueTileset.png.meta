@@ -1668,6 +1668,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: BlueTileset_71
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7278ac5913c568409d3533584b857cc
+      internalID: -1764025938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -1719,6 +1740,7 @@ TextureImporter:
       BlueTileset_57: 2140925455
       BlueTileset_61: 2009945720
       BlueTileset_55: -1741367535
+      BlueTileset_71: 624335601
       BlueTileset_0: -553221328
       BlueTileset_17: -115936157
       BlueTileset_66: -785365479

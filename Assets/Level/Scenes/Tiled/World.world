@@ -2,17 +2,192 @@
     "maps": [
         {
             "fileName": "Maps/StartingRoom.tmx",
-            "height": 352,
+            "height": 416,
             "width": 640,
             "x": 0,
-            "y": 0
+            "y": -16
+        },
+        {
+            "fileName": "Maps/BlueRoom0.tmx",
+            "height": 416,
+            "width": 640,
+            "x": -640,
+            "y": -16
+        },
+        {
+            "fileName": "Maps/Crossroad.tmx",
+            "height": 736,
+            "width": 640,
+            "x": 640,
+            "y": -16
+        },
+        {
+            "fileName": "Maps/GreenRoom1.tmx",
+            "height": 400,
+            "width": 1280,
+            "x": -336,
+            "y": -416
         },
         {
             "fileName": "Maps/BlueRoom1.tmx",
-            "height": 720,
-            "width": 1280,
+            "height": 416,
+            "width": 640,
+            "x": -1280,
+            "y": -16
+        },
+        {
+            "fileName": "Maps/BlueRoom2.tmx",
+            "height": 736,
+            "width": 640,
+            "x": -1280,
+            "y": 400
+        },
+        {
+            "fileName": "Maps/BlueRoom3.tmx",
+            "height": 416,
+            "width": 640,
+            "x": -640,
+            "y": 816
+        },
+        {
+            "fileName": "Maps/BlueRoom4.tmx",
+            "height": 416,
+            "width": 640,
+            "x": -640,
+            "y": 400
+        },
+        {
+            "fileName": "Maps/GreenRoom2.tmx",
+            "height": 560,
+            "width": 976,
+            "x": -336,
+            "y": -976
+        },
+        {
+            "fileName": "Maps/GreenRoom3.tmx",
+            "height": 416,
+            "width": 640,
             "x": 640,
-            "y": 0
+            "y": -832
+        },
+        {
+            "fileName": "Maps/GreenRoom4.tmx",
+            "height": 416,
+            "width": 896,
+            "x": 1280,
+            "y": -832
+        },
+        {
+            "fileName": "Maps/RedRoom0.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 2176,
+            "y": -832
+        },
+        {
+            "fileName": "Maps/RedRoom1.tmx",
+            "height": 832,
+            "width": 640,
+            "x": 2176,
+            "y": -1664
+        },
+        {
+            "fileName": "Maps/RedRoom2.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 2816,
+            "y": -1344
+        },
+        {
+            "fileName": "Maps/RedRoom3.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 1536,
+            "y": -1392
+        },
+        {
+            "fileName": "Maps/RedRoom5.tmx",
+            "height": 480,
+            "width": 1232,
+            "x": -336,
+            "y": -1456
+        },
+        {
+            "fileName": "Maps/RedCrossroad.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 896,
+            "y": -1392
+        },
+        {
+            "fileName": "Maps/RedItemRoom.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 896,
+            "y": -1808
+        },
+        {
+            "fileName": "Maps/BlueSideRoom1.tmx",
+            "height": 416,
+            "width": 640,
+            "x": -1920,
+            "y": 240
+        },
+        {
+            "fileName": "Maps/BlueSideRoom2.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 0,
+            "y": 400
+        },
+        {
+            "fileName": "Maps/GreenSideRoom1.tmx",
+            "height": 400,
+            "width": 640,
+            "x": 944,
+            "y": -416
+        },
+        {
+            "fileName": "Maps/RedSideRoom1.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 2816,
+            "y": -1760
+        },
+        {
+            "fileName": "Maps/YellowRoom1.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 1280,
+            "y": -16
+        },
+        {
+            "fileName": "Maps/YellowRoom2.tmx",
+            "height": 416,
+            "width": 896,
+            "x": 1920,
+            "y": -16
+        },
+        {
+            "fileName": "Maps/YellowRoom3.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 2816,
+            "y": -16
+        },
+        {
+            "fileName": "Maps/YellowRoom4.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 2816,
+            "y": 400
+        },
+        {
+            "fileName": "Maps/EndRoom.tmx",
+            "height": 416,
+            "width": 640,
+            "x": 2816,
+            "y": 816
         }
     ],
     "onlyShowAdjacentMaps": false,

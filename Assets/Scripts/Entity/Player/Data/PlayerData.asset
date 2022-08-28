@@ -16,14 +16,15 @@ MonoBehaviour:
   moveSpeed: 6.5
   acceleration: 0.05
   airAcceleration: 0.1
-  velocitySmoothing: 0.00000012643021
-  gravity: 66.666664
-  maxJumpVelocity: 20
-  minJumpVelocity: 8.164966
-  maxJumpHeight: 3
+  velocitySmoothing: -1.5866372e-18
+  gravity: 55.51021
+  maxJumpVelocity: 19.428572
+  minJumpVelocity: 7.450517
+  maxJumpHeight: 3.4
   minJumpHeight: 0.5
-  timeToJumpApex: 0.3
+  timeToJumpApex: 0.35
   canJump: 1
-  canLongJump: 1
-  canDash: 1
-  canDoubleJump: 1
+  canLongJump: 0
+  canDash: 0
+  canDoubleJump: 0
+  orbsCollected: 0

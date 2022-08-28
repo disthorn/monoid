@@ -7,6 +7,22 @@ namespace poxynam.Player
     public class PlayerController : MonoBehaviour
     {
         [SerializeField]
+        private AudioClip _footstep;
+
+        [SerializeField]
+        private AudioClip _death;
+
+        [SerializeField]
+        private AudioClip _jump;
+
+        [SerializeField]
+        private AudioClip _longJump;
+
+        private AudioSource _source;
+
+        private ParticleSystem _particle;
+
+        [SerializeField]
         private PlayerData _data;
         private PlayerPhysics _physics;
         private PlayerCollision _coll;
@@ -25,7 +41,7 @@ namespace poxynam.Player
         private bool _canDash = true;
         private bool _dashCooldown;
 
-        private float _hangTime = 0.1f;
+        private float _hangTime = 0.15f;
 
         private bool _canDoubleJump = true;
         private bool _isDoubleJumping;
@@ -37,13 +53,21 @@ namespace poxynam.Player
         private const string PLAYER_RUN = "PlayerRun";
         private const string PLAYER_JUMP = "PlayerJump";
         private const string PLAYER_FALL = "PlayerFall";
-        private const string PLAYER_LONGJUMP = "PlayerLongjump";
+        private const string PLAYER_DEATH = "PlayerDeath";
+        private const string PLAYER_SPAWN = "PlayerSpawn";
 
         private bool _doubleJumpDisable;
         private bool _longJumpDisable;
         private bool _dashDisable;
 
         private bool _animationFinished;
+
+        public Vector2 spawnpoint;
+
+        public bool isDying;
+        public bool hasDied;
+
+        public bool canDie = true;
 
         private void Awake()
         {
@@ -56,6 +80,10 @@ namespace poxynam.Player
             _sprite = GetComponent<SpriteRenderer>();
 
             _anim = GetComponent<Animator>();
+
+            _source = GetComponent<AudioSource>();
+
+            _particle = GetComponent<ParticleSystem>();
         }
 
         private void Update()
@@ -109,13 +137,21 @@ namespace poxynam.Player
                 _canMove = true;
             }
 
-            if (_coll.coll.faceDir == 1)
+            if (isDying)
             {
-                _sprite.flipX = false;
+                _physics.velocity = Vector2.zero;
             }
-            else
+
+            if (!isDying)
             {
-                _sprite.flipX = true;
+                if (_coll.coll.faceDir == 1)
+                {
+                    _sprite.flipX = false;
+                }
+                else
+                {
+                    _sprite.flipX = true;
+                }
             }
         }
 
@@ -127,15 +163,23 @@ namespace poxynam.Player
 
         private void Jump()
         {
+            if (isDying)
+            {
+                Input.DisableJumpInput();
+                return;
+            }
+
             if (!_data.canJump)
                 return;
 
             if (Input.JumpInput && _hangTimeCounter > 0)
             {
+                _hangTimeCounter = 0;
+                _particle.Play();
+                PlaySound(_jump);
                 Input.DisableJumpInput();
                 _physics.useGravity = true;
                 _physics.velocity.y = _data.maxJumpVelocity;
-                _hangTimeCounter = 0;
             }
 
             if (Input.JumpInputStop)
@@ -154,6 +198,12 @@ namespace poxynam.Player
 
         private void DoubleJump()
         {
+            if (isDying)
+            {
+                Input.DisableJumpInput();
+                return;
+            }
+
             if (!_data.canDoubleJump || _doubleJumpDisable)
                 return;
 
@@ -168,6 +218,8 @@ namespace poxynam.Player
                 _dashDisable = true;
                 _longJumpDisable = true;
 
+                _particle.Play();
+                PlaySound(_jump);
                 StartCoroutine(StopDoubleJumping());
             }
         }
@@ -185,6 +237,12 @@ namespace poxynam.Player
 
         private void Dash()
         {
+            if (isDying)
+            {
+                Input.DisableDashInput();
+                return;
+            }
+
             if (_dashDisable)
                 return;
 
@@ -242,6 +300,12 @@ namespace poxynam.Player
 
         private void LongJump()
         {
+            if (isDying)
+            {
+                Input.DisableLongJumpInput();
+                return;
+            }
+
             if (_longJumpDisable)
                 return;
 
@@ -254,6 +318,7 @@ namespace poxynam.Player
 
             if (Input.LongJumpInput && _canLongJump)
             {
+                PlaySound(_longJump);
                 Input.DisableLongJumpInput();
                 _physics.useGravity = true;
                 _canMove = false;
@@ -307,6 +372,9 @@ namespace poxynam.Player
 
         private void CalculateVelocity()
         {
+            if (isDying)
+                return;
+
             if (!_canMove)
                 return;
 
@@ -321,6 +389,9 @@ namespace poxynam.Player
 
         private void Animate()
         {
+            if (isDying)
+                return;
+
             if (_coll.coll.below)
             {
                 if (Input.InputX == 0 || _physics.velocity.x == 0)
@@ -349,6 +420,53 @@ namespace poxynam.Player
                 return;
 
             _anim.Play(newState);
+        }
+
+        public void Die()
+        {
+            if (isDying)
+                return;
+
+            if (!canDie)
+                return;
+
+            isDying = true;
+            hasDied = true;
+            _physics.velocity = Vector2.zero;
+            ChangeAnimationState(PLAYER_DEATH);
+            PlaySound(_death);
+
+            Invoke("Respawn", 0.3f);
+            Invoke("HasDied", 5f);
+            canDie = false;
+            Invoke("CanDie", 1f);
+        }
+
+        private void Respawn()
+        {
+            transform.position = spawnpoint;
+            isDying = false;
+            ChangeAnimationState(PLAYER_SPAWN);
+        }
+
+        private void HasDied()
+        {
+            hasDied = false;
+        }
+
+        public void CanDie()
+        {
+            canDie = true;
+        }
+
+        private void PlaySound(AudioClip clip)
+        {
+            _source.PlayOneShot(clip);
+        }
+
+        public void PlayFootstep()
+        {
+            _source.PlayOneShot(_footstep);
         }
     }
 }
