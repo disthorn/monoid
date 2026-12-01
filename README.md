@@ -1,3 +1,3 @@
-# Brackeys8
+# Monoid
  
-Old Unity 2D-platformer I made for the Brackeys Game Jam 2022.2.
+2D-platformer made in Unity for the Brackeys Game Jam 2022.2.
